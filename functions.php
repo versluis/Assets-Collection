@@ -38,6 +38,19 @@ function guru_enqueue_asset_lightbox() {
 }
 add_action('wp_enqueue_scripts', 'guru_enqueue_asset_lightbox');
 
+// searchable item list, only on Asset posts that have a manifest
+function guru_enqueue_asset_items() {
+  if (is_singular('assets') && get_post_meta(get_queried_object_id(), 'manifest_url', true)) {
+    wp_enqueue_script('asset-items',
+      get_stylesheet_directory_uri() . '/js/asset-items.js',
+      array(),
+      wp_get_theme()->get('Version'),
+      array('in_footer' => true)
+    );
+  }
+}
+add_action('wp_enqueue_scripts', 'guru_enqueue_asset_items');
+
 /*  Add your own functions below this line.
   ======================================== */ 
 

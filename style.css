@@ -5,12 +5,18 @@
  Author:       Jay Versluis
  Author URI:   https://versluis.com
  Template:     generatepress
- Version:      1.6
+ Version:      1.7
  License:      GNU General Public License v2 or later
  License URI:  http://www.gnu.org/licenses/gpl-2.0.html
 
  CHANGELOG
  ==========
+
+ v1.7 - December 2026
+ * added a searchable item list to single Asset posts, read from the pack's manifest
+   when the visitor opens it
+ * contact-sheet previews are cropped to 4:3, so tall sheets don't fill the page
+ * Assets Data 1.1: Editors and Administrators can upload manifest JSON files
 
  v1.6 - October 2026
  * renamed the fab_url field to product_url, since assets come from many marketplaces
@@ -179,6 +185,9 @@
     display: block;
     width: 100%;
     height: auto;
+    aspect-ratio: 4 / 3; /* contact sheets can be very tall: preview the top */
+    object-fit: cover;
+    object-position: top;
     border-radius: 5px;
     transition: opacity 0.2s ease;
 }
@@ -201,6 +210,54 @@
     margin-top: 0.75em;
     max-height: 30em;
     overflow: auto;
+}
+
+.asset-catalog__items {
+    margin-bottom: 1.5em;
+}
+
+.asset-catalog__items summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.asset-items__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 0.75em 0 0.5em;
+}
+
+.asset-items__controls input {
+    flex: 1 1 16em;
+}
+
+.asset-items__count {
+    margin: 0 0 0.5em;
+    color: #595959;
+}
+
+.asset-items__results {
+    margin: 0 0 1em;
+    max-height: 40em;
+    overflow: auto;
+    list-style: none;
+}
+
+.asset-items__results li {
+    padding: 0.6em 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.asset-items__results code {
+    margin-left: 0.5em;
+    overflow-wrap: anywhere;
+}
+
+.asset-items__results p {
+    margin: 0.25em 0 0;
+    font-size: 0.9em;
+    color: #595959;
 }
 
 .asset-lightbox {

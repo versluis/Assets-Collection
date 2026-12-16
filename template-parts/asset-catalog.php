@@ -70,7 +70,12 @@ if ('' === $product_url && !$stats && !$sheet_ids && '' === $manifest_url && '' 
 	<?php endif; ?>
 
 	<?php if ('' !== $manifest_url) : ?>
-		<p class="asset-catalog__manifest"><a href="<?php echo esc_url($manifest_url); ?>" target="_blank" rel="noopener">Full item list (manifest JSON)</a></p>
+		<?php // js/asset-items.js fills this in when it's opened; without JS the link still works ?>
+		<details class="asset-catalog__items" data-manifest="<?php echo esc_url($manifest_url); ?>">
+			<summary>Search the items in this pack</summary>
+			<div class="asset-catalog__items-list"></div>
+			<p class="asset-catalog__manifest"><a href="<?php echo esc_url($manifest_url); ?>" target="_blank" rel="noopener">Full item list (manifest JSON)</a></p>
+		</details>
 	<?php endif; ?>
 
 </section>
