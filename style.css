@@ -5,12 +5,15 @@
  Author:       Jay Versluis
  Author URI:   https://versluis.com
  Template:     generatepress
- Version:      1.8
+ Version:      1.8.1
  License:      GNU General Public License v2 or later
  License URI:  http://www.gnu.org/licenses/gpl-2.0.html
 
  CHANGELOG
  ==========
+
+ v1.8.1 - December 2026
+ * contact sheets: step through them with the left and right cursor keys, or a swipe
 
  v1.8 - December 2026
  * added the [prop_search] shortcode: one search across the items of every pack
