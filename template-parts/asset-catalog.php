@@ -33,6 +33,10 @@ if ('' !== $engine_version) {
 if ($pack_size) {
 	$stats[] = size_format($pack_size, 1);
 }
+$warehouses = function_exists('assets_data_warehouses') ? assets_data_warehouses(get_the_ID()) : array();
+if ($warehouses) {
+	$stats[] = 'In our library: ' . implode(', ', $warehouses);
+}
 
 if ('' === $product_url && !$stats && !$sheet_ids && '' === $manifest_url && '' === $folder_summary) {
 	return; // pre-catalog post: render nothing

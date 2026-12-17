@@ -13,6 +13,10 @@
 	var TIERS = { prop: 'Props', material: 'Materials', texture: 'Textures', helper: 'Other' };
 	var target = box.querySelector('.asset-catalog__items-list');
 	var started = false;
+	// ?item=popcorn, from the prop search: open the list with that search
+	var params = new URLSearchParams(window.location.search);
+	var linked = params.get('item') || '';
+	var linkedTier = params.get('type') || '';
 
 	function el(tag, className, text) {
 		var node = document.createElement(tag);
@@ -101,6 +105,12 @@
 		controls.appendChild(select);
 		target.textContent = '';
 		[controls, count, list, more].forEach(function (node) { target.appendChild(node); });
+		if (linked) {
+			input.value = linked;
+			if (linkedTier && select.querySelector('option[value="' + CSS.escape(linkedTier) + '"]')) {
+				select.value = linkedTier;
+			}
+		}
 		update();
 	}
 
@@ -123,4 +133,9 @@
 				target.textContent = 'The item list couldn\'t be loaded. You can still open the file below.';
 			});
 	});
+
+	if (linked) {
+		box.open = true; // fires the toggle event above
+		box.scrollIntoView();
+	}
 })();

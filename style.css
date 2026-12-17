@@ -5,12 +5,19 @@
  Author:       Jay Versluis
  Author URI:   https://versluis.com
  Template:     generatepress
- Version:      1.7
+ Version:      1.8
  License:      GNU General Public License v2 or later
  License URI:  http://www.gnu.org/licenses/gpl-2.0.html
 
  CHANGELOG
  ==========
+
+ v1.8 - December 2026
+ * added the [prop_search] shortcode: one search across the items of every pack
+ * links from the prop search open the pack's item list with the same search
+ * asset pages show which warehouse project holds a local copy of the pack
+ * Assets Data 1.2: the Warehouse taxonomy, with filters in the Assets list
+ * Assets Data 1.2: a search table with every pack's items, and a public search endpoint
 
  v1.7 - December 2026
  * added a searchable item list to single Asset posts, read from the pack's manifest
@@ -258,6 +265,16 @@
     margin: 0.25em 0 0;
     font-size: 0.9em;
     color: #595959;
+}
+
+.prop-search .asset-items__results {
+    max-height: none;
+}
+
+.prop-search__pack {
+    display: inline-block;
+    margin-top: 0.25em;
+    font-size: 0.9em;
 }
 
 .asset-lightbox {

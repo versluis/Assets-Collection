@@ -77,6 +77,7 @@ function assets_data_ability_get($input)
     'id' => $post->ID,
     'title' => get_the_title($post),
     'link' => get_permalink($post),
+    'warehouse' => implode(', ', assets_data_warehouses($post->ID)),
     'fields' => assets_data_catalog_values($post->ID),
     'legacy_marketplace_url' => is_array($legacy) ? (string) ($legacy['steamURL'] ?? '') : '',
   );
@@ -91,6 +92,13 @@ function assets_data_ability_update($input)
 
   $fields = assets_data_catalog_fields();
   $updated = array();
+  if (is_array($input['fields'] ?? null) && array_key_exists('warehouse', $input['fields'])) {
+    $result = assets_data_set_warehouse($post->ID, $input['fields']['warehouse']);
+    if (is_wp_error($result)) {
+      return $result;
+    }
+    $updated[] = 'warehouse';
+  }
   foreach ((array) ($input['fields'] ?? array()) as $key => $value) {
     if (!isset($fields[$key])) {
       continue; // schema already rejects unknown keys; belt and braces
@@ -106,6 +114,7 @@ function assets_data_ability_update($input)
   return array(
     'id' => $post->ID,
     'updated' => $updated,
+    'warehouse' => implode(', ', assets_data_warehouses($post->ID)),
     'fields' => assets_data_catalog_values($post->ID),
   );
 }
@@ -120,7 +129,7 @@ function assets_data_register_abilities()
 
   wp_register_ability('assets-data/get-catalog-meta', array(
     'label' => 'Get Asset Catalog Data',
-    'description' => 'Read the catalog fields (product_url, item_count, manifest_url, engine_version, pack_size_bytes, catalog_status, contact_sheet_ids, folder_summary) and the legacy marketplace URL of one Asset post.',
+    'description' => 'Read the catalog fields (product_url, item_count, manifest_url, engine_version, pack_size_bytes, catalog_status, contact_sheet_ids, folder_summary), the warehouse and the legacy marketplace URL of one Asset post.',
     'category' => 'assets-data',
     'input_schema' => array(
       'type' => 'object',
@@ -148,7 +157,12 @@ function assets_data_register_abilities()
         'id' => $id_prop,
         'fields' => array(
           'type' => 'object',
-          'properties' => $field_props,
+          'properties' => $field_props + array(
+            'warehouse' => array(
+              'type' => array('string', 'null'),
+              'description' => 'Name of the warehouse project that holds this pack, e.g. Dekogon Warehouse. Created if it is new.',
+            ),
+          ),
           'additionalProperties' => false,
           'minProperties' => 1,
         ),
